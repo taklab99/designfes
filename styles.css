@@ -1,0 +1,1141 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1f24;
+  --muted: #667085;
+  --line: #d7dde6;
+  --paper: #fbfbf8;
+  --panel: #ffffff;
+  --accent: #c4303d;
+  --accent-2: #0f766e;
+  --wash: #eef6f4;
+  --shadow: 0 12px 32px rgba(27, 31, 38, 0.08);
+}
+
+/* Base layout */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sideNav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 24px 14px;
+  border-right: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.sideNav h1 {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.contentMain {
+  width: min(1480px, calc(100% - 32px));
+  margin: 28px auto 56px;
+}
+
+/* Sidebar */
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 1.16;
+}
+
+.subhead {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sideComment {
+  margin: 14px 0 0;
+  color: #3c4654;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.navButtons {
+  display: grid;
+  gap: 8px;
+}
+
+.navButtons button {
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--accent-2);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--accent-2);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sideGallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sideGalleryThumb {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f9fb;
+  cursor: zoom-in;
+}
+
+.sideGalleryThumb:hover,
+.sideGalleryThumb:focus-visible {
+  border-color: var(--accent-2);
+  outline: 3px solid rgba(15, 118, 110, 0.16);
+}
+
+.sideGalleryThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Map overview */
+
+.mapHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.mapHeader h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.mapHeader p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mapCanvas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.floorMap {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  border: 1px solid #cfd6e0;
+  background:
+    linear-gradient(90deg, rgba(28, 31, 36, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(28, 31, 36, 0.04) 1px, transparent 1px),
+    #f7f9fb;
+  background-size: 32px 32px;
+  cursor: pointer;
+}
+
+.floorMap h3 {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  top: 10px;
+  margin: 0;
+  padding: 5px 8px;
+  background: #1f2937;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.floorMap:hover,
+.floorMap:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.2);
+  border-color: var(--accent-2);
+}
+
+.floorCount {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  top: 10px;
+  min-width: 44px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.floorMap.hasItems .floorCount {
+  border-color: rgba(196, 48, 61, 0.32);
+  color: var(--accent);
+}
+
+.floorArea,
+.connector {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid #b9c5d4;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.floorArea span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.westHall1 {
+  left: 5%;
+  top: 14%;
+  width: 38%;
+  height: 72%;
+}
+
+.atrium {
+  left: 46%;
+  top: 34%;
+  width: 15%;
+  height: 36%;
+  background: rgba(238, 246, 244, 0.88);
+}
+
+.westHall2 {
+  left: 64%;
+  top: 14%;
+  width: 31%;
+  height: 72%;
+}
+
+.southConnector {
+  left: 82%;
+  top: 4%;
+  width: 13%;
+  height: 9%;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px;
+}
+
+.westHall3 {
+  left: 6%;
+  top: 15%;
+  width: 31%;
+  height: 76%;
+}
+
+.westHall4 {
+  left: 39%;
+  top: 8%;
+  width: 39%;
+  height: 35%;
+}
+
+.rooftop {
+  left: 80%;
+  top: 12%;
+  width: 15%;
+  height: 72%;
+  background: rgba(238, 246, 244, 0.88);
+}
+
+.southJ {
+  left: 14%;
+  top: 7%;
+  width: 55%;
+  height: 28%;
+}
+
+.southI {
+  left: 14%;
+  top: 39%;
+  width: 55%;
+  height: 26%;
+}
+
+.southH {
+  left: 14%;
+  top: 70%;
+  width: 55%;
+  height: 24%;
+}
+
+.cafe1 {
+  left: 72%;
+  top: 43%;
+  width: 19%;
+  height: 24%;
+  background: rgba(238, 246, 244, 0.88);
+}
+
+.southR {
+  left: 26%;
+  top: 7%;
+  width: 54%;
+  height: 28%;
+}
+
+.southQ {
+  left: 26%;
+  top: 39%;
+  width: 54%;
+  height: 25%;
+}
+
+.southP {
+  left: 26%;
+  top: 69%;
+  width: 54%;
+  height: 25%;
+}
+
+.cafe4 {
+  left: 80%;
+  top: 47%;
+  width: 16%;
+  height: 30%;
+  background: rgba(238, 246, 244, 0.88);
+}
+
+/* Map pins and hover cards */
+
+.mapMarker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(28, 31, 36, 0.18);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.mapMarker:hover,
+.mapMarker.isHovered {
+  z-index: 8;
+  background: var(--accent-2);
+  outline: 3px solid rgba(15, 118, 110, 0.22);
+}
+
+.mapMarkerTooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 9;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 180px;
+  max-width: 230px;
+  padding: 8px;
+  border: 1px solid rgba(28, 31, 36, 0.14);
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(28, 31, 36, 0.22);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+
+.mapMarkerTooltip.isBelow {
+  top: calc(100% + 10px);
+  bottom: auto;
+}
+
+.mapMarkerTooltip.isRight {
+  left: 0;
+  transform: none;
+}
+
+.mapMarkerTooltip.isLeft {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.mapMarker:hover .mapMarkerTooltip,
+.mapMarker.isHovered .mapMarkerTooltip,
+.mapMarker:focus-visible .mapMarkerTooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mapMarkerTooltip img,
+.mapMarkerTooltipFallback {
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.mapMarkerTooltip img {
+  display: block;
+  object-fit: cover;
+}
+
+.mapMarkerTooltipFallback {
+  display: grid;
+  place-items: center;
+  color: var(--accent-2);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.mapMarkerTooltipText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mapMarkerTooltipText strong,
+.mapMarkerTooltipText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mapMarkerTooltipText span {
+  color: var(--muted);
+}
+
+/* Modal shells */
+
+.welcomeModal[hidden],
+.mapModal[hidden],
+.exhibitorModal[hidden],
+.imageModal[hidden] {
+  display: none;
+}
+
+.welcomeModal,
+.mapModal,
+.exhibitorModal,
+.imageModal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.welcomeModal {
+  z-index: 40;
+}
+
+.exhibitorModal {
+  z-index: 25;
+}
+
+.imageModal {
+  z-index: 30;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 31, 36, 0.42);
+}
+
+.welcomeBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.74);
+}
+
+.welcomePanel {
+  position: absolute;
+  inset: 24px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #111827;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+}
+
+.welcomeImageWrap {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 16px 0;
+}
+
+.welcomeImageWrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.welcomeCopy {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.welcomeCopy h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.welcomeCopy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+}
+
+#welcomeCloseButton {
+  min-height: 42px;
+  margin-top: 6px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+#welcomeCloseButton:hover,
+#welcomeCloseButton:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.22);
+}
+
+.modalPanel {
+  position: absolute;
+  inset: 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 28px 80px rgba(28, 31, 36, 0.28);
+}
+
+.exhibitorModalPanel,
+.imageModalPanel {
+  position: absolute;
+  inset: 42px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 28px 80px rgba(28, 31, 36, 0.28);
+}
+
+.exhibitorModalPanel {
+  inset: min(7vh, 56px) max(24px, calc((100vw - 760px) / 2));
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.modalClose {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Map detail modal */
+
+.modalBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  min-height: 0;
+  padding: 16px;
+}
+
+.mapModalBody,
+.mapOverview,
+.mapDetail {
+  min-height: 0;
+  flex: 1;
+}
+
+.mapModalBody {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: auto;
+}
+
+.mapDetail[hidden] {
+  display: none;
+}
+
+.detailToolbar {
+  margin-bottom: 12px;
+}
+
+#backToOverview {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.exhibitorModalBody {
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: var(--paper);
+}
+
+.imageModalBody {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+  padding: 16px;
+  overflow: hidden;
+  background: #111827;
+}
+
+.imageStage {
+  display: grid;
+  place-items: start center;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+
+.imageModalBody img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.3);
+}
+
+.imageNav {
+  align-self: center;
+  justify-self: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.imageNav:hover,
+.imageNav:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  outline: 3px solid rgba(255, 255, 255, 0.18);
+}
+
+.imageNav:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+
+.modalMapWrap {
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: #f7f9fb;
+}
+
+.detailFloorMap {
+  position: relative;
+  width: 100%;
+  min-width: 760px;
+  min-height: 620px;
+  cursor: default;
+}
+
+.officialFloorMap {
+  display: inline-block;
+  line-height: 0;
+}
+
+.officialFloorMap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.markerLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.detailFloorMap:hover,
+.detailFloorMap:focus-visible {
+  outline: none;
+  border-color: #cfd6e0;
+}
+
+.detailFloorMap .mapMarker {
+  pointer-events: auto;
+  overflow: visible;
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  font-size: 0;
+  box-shadow: 0 3px 9px rgba(28, 31, 36, 0.25);
+}
+
+.detailFloorMap .mapMarker::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.detailFloorMap .mapMarker:hover,
+.detailFloorMap .mapMarker.isHovered {
+  width: 22px;
+  height: 22px;
+}
+
+.floorList {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+}
+
+.floorList h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.floorListItem {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.floorListItem strong {
+  color: var(--accent);
+}
+
+.floorListItem span {
+  font-size: 0.9rem;
+}
+
+.floorListItem:hover {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.emptyFloor {
+  margin: 0;
+  color: var(--muted);
+}
+
+body.modalOpen {
+  overflow: hidden;
+}
+
+/* Creator cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.thumbWrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+}
+
+.thumbnail,
+.thumbFallback {
+  width: 100%;
+  height: 100%;
+}
+
+.thumbnail {
+  display: block;
+  object-fit: cover;
+}
+
+.thumbFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-2);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.booth {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.cardIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.officialDescription {
+  margin: 12px 0 0;
+  color: #3c4654;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.artworkBlock {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e1e7ef;
+}
+
+.artworkBlock h3 {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+}
+
+.artworkGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.artworkThumb {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f9fb;
+  cursor: zoom-in;
+}
+
+.artworkThumb:hover,
+.artworkThumb:focus-visible {
+  border-color: var(--accent-2);
+  outline: 3px solid rgba(15, 118, 110, 0.16);
+}
+
+.artworkThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emptyArtwork {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.cardSnsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  max-width: 88px;
+}
+
+.cardSnsLinks a,
+.emptySns {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cardSnsLinks a:first-child {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.emptySns {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.modalCreatorCard {
+  min-height: 0;
+  box-shadow: none;
+}
+
+/* Responsive rules */
+
+@media (max-width: 920px) {
+  .appShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sideNav {
+    position: static;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mapCanvas {
+    grid-template-columns: 1fr;
+  }
+
+  .modalPanel {
+    inset: 18px;
+  }
+
+  .exhibitorModalPanel,
+  .imageModalPanel {
+    inset: 18px;
+  }
+
+  .modalBody {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+
+  .detailFloorMap {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contentMain {
+    width: min(100% - 24px, 1180px);
+    margin-top: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mapHeader {
+    flex-direction: column;
+  }
+
+  .modalPanel {
+    inset: 8px;
+  }
+
+  .welcomePanel {
+    inset: 8px;
+  }
+
+  .welcomeImageWrap {
+    padding: 10px 10px 0;
+  }
+
+  .welcomeCopy {
+    padding: 14px;
+  }
+
+  .welcomeCopy h2 {
+    font-size: 1rem;
+  }
+
+  .welcomeCopy p {
+    font-size: 0.9rem;
+  }
+
+  .exhibitorModalPanel,
+  .imageModalPanel {
+    inset: 8px;
+  }
+
+  .modalHeader {
+    padding: 14px;
+  }
+
+  .modalBody {
+    padding: 12px;
+  }
+
+  .imageModalBody {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .imageNav {
+    width: 34px;
+    height: 34px;
+    font-size: 1.45rem;
+  }
+
+  .detailFloorMap {
+    min-height: 460px;
+  }
+}

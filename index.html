@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Festa vol.63 Purchased Circle Map</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <div class="appShell">
+    <aside class="sideNav">
+      <div>
+        <h1>デザインフェスタ vol.63</h1>
+        <p class="subhead">2026年5月23日・24日</p>
+        <p class="sideComment">一日中歩き回っても見きれないほど広くて、買えたのはほんの一部。それでも素敵なデザインにたくさん出会えて、ただただすごかった。</p>
+      </div>
+
+      <nav class="navButtons" aria-label="マップ表示">
+        <button id="openMapButton" type="button">マップ</button>
+      </nav>
+
+      <div class="sideGallery" id="sideGallery" aria-label="会場写真"></div>
+    </aside>
+
+    <main class="contentMain">
+      <section class="grid" id="cards" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="welcomeModal" id="welcomeModal" hidden>
+    <div class="welcomeBackdrop"></div>
+    <section class="welcomePanel" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcomeImageWrap">
+        <img src="assets/kv.JPG" alt="デザインフェスタ vol.63 キービジュアル">
+      </div>
+      <div class="welcomeCopy">
+        <h2 id="welcomeTitle">デザインフェスが楽しくてたくさん買い物をしました。</h2>
+        <p>自慢したいので、ぜひ見ていってね。</p>
+        <button id="welcomeCloseButton" type="button">見ていく</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="mapModal" id="mapModal" hidden>
+    <div class="modalBackdrop" data-close-modal></div>
+    <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modalHeader">
+        <div>
+          <p class="eyebrow">Venue map</p>
+          <h2 id="modalTitle">会場マップ</h2>
+        </div>
+        <button class="modalClose" type="button" data-close-modal>閉じる</button>
+      </header>
+      <div class="mapModalBody">
+        <section class="mapOverview" id="mapOverview">
+          <div class="mapHeader">
+            <div>
+              <h2>フロア概略</h2>
+              <p>フロアを押すと、購入した作家だけをピン表示した詳細マップへ切り替わります。</p>
+            </div>
+          </div>
+          <div class="mapCanvas" id="mapCanvas">
+            <article class="floorMap west1Map" data-floor="west1" tabindex="0" role="button" aria-label="西1Fの詳細マップを開く">
+              <h3>西1F</h3>
+              <span class="floorCount">0件</span>
+              <div class="floorArea westHall1">西1ホール<br><span>A / B / C</span></div>
+              <div class="floorArea atrium">アトリウム<br><span>入口 / 休憩</span></div>
+              <div class="floorArea westHall2">西2ホール<br><span>D / E / F / G</span></div>
+              <div class="connector southConnector">南へ</div>
+            </article>
+            <article class="floorMap west4Map" data-floor="west4" tabindex="0" role="button" aria-label="西4Fの詳細マップを開く">
+              <h3>西4F</h3>
+              <span class="floorCount">0件</span>
+              <div class="floorArea westHall3">西3ホール<br><span>K / L / M</span></div>
+              <div class="floorArea westHall4">西4ホール<br><span>N</span></div>
+              <div class="floorArea rooftop">屋上<br><span>フード / O</span></div>
+            </article>
+            <article class="floorMap south1Map" data-floor="south1" tabindex="0" role="button" aria-label="南1Fの詳細マップを開く">
+              <h3>南1F</h3>
+              <span class="floorCount">0件</span>
+              <div class="floorArea southJ">南2ホール<br><span>J</span></div>
+              <div class="floorArea southI">南1・2ホール<br><span>I</span></div>
+              <div class="floorArea cafe1">カフェエリア</div>
+              <div class="floorArea southH">南1ホール<br><span>H</span></div>
+            </article>
+            <article class="floorMap south4Map" data-floor="south4" tabindex="0" role="button" aria-label="南4Fの詳細マップを開く">
+              <h3>南4F</h3>
+              <span class="floorCount">0件</span>
+              <div class="floorArea southR">南4ホール<br><span>R</span></div>
+              <div class="floorArea southQ">南3・4ホール<br><span>Q</span></div>
+              <div class="floorArea southP">南3ホール<br><span>P</span></div>
+              <div class="floorArea cafe4">カフェ<br><span>屋内PF</span></div>
+            </article>
+          </div>
+        </section>
+        <section class="mapDetail" id="mapDetail" hidden>
+          <div class="detailToolbar">
+            <button id="backToOverview" type="button">概略へ戻る</button>
+          </div>
+          <div class="modalBody">
+            <div class="modalMapWrap" id="modalMapWrap"></div>
+            <aside class="floorList" aria-label="このフロアの出展者">
+              <h3>このフロア</h3>
+              <div id="floorList"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div class="exhibitorModal" id="exhibitorModal" hidden>
+    <div class="modalBackdrop" data-close-exhibitor-modal></div>
+    <section class="exhibitorModalPanel" role="dialog" aria-modal="true" aria-labelledby="exhibitorModalTitle">
+      <header class="modalHeader">
+        <div>
+          <p class="eyebrow">Booth detail</p>
+          <h2 id="exhibitorModalTitle">ブース情報</h2>
+        </div>
+        <button class="modalClose" type="button" data-close-exhibitor-modal>閉じる</button>
+      </header>
+      <div class="exhibitorModalBody" id="exhibitorModalBody"></div>
+    </section>
+  </div>
+
+  <div class="imageModal" id="imageModal" hidden>
+    <div class="modalBackdrop" data-close-image-modal></div>
+    <section class="imageModalPanel" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+      <header class="modalHeader">
+        <div>
+          <p class="eyebrow">Archive image</p>
+          <h2 id="imageModalTitle">画像</h2>
+        </div>
+        <button class="modalClose" type="button" data-close-image-modal>閉じる</button>
+      </header>
+      <div class="imageModalBody">
+        <button class="imageNav imageNavPrev" id="imageModalPrev" type="button" aria-label="前の画像へ">‹</button>
+        <div class="imageStage">
+          <img id="imageModalImg" alt="">
+        </div>
+        <button class="imageNav imageNavNext" id="imageModalNext" type="button" aria-label="次の画像へ">›</button>
+      </div>
+    </section>
+  </div>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="cardTop">
+        <div class="thumbWrap">
+          <img class="thumbnail" alt="">
+          <span class="thumbFallback"></span>
+        </div>
+        <div class="cardIdentity">
+          <p class="booth"></p>
+          <h2></h2>
+        </div>
+        <div class="cardSnsLinks"></div>
+      </div>
+      <div class="artworkBlock">
+        <h3>購入したアイテムの自慢</h3>
+        <div class="artworkGrid"></div>
+      </div>
+      <p class="officialDescription"></p>
+    </article>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
